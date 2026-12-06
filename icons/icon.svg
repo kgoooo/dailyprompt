@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#f6f3ec"/>
+  <rect x="64" y="64" width="384" height="384" rx="24" fill="none" stroke="#1b1a17" stroke-width="14"/>
+  <line x1="104" y1="150" x2="408" y2="150" stroke="#1b1a17" stroke-width="10"/>
+  <line x1="104" y1="166" x2="408" y2="166" stroke="#1b1a17" stroke-width="4"/>
+  <text x="256" y="128" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="54" fill="#1b1a17">DAILY</text>
+  <text x="236" y="330" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="150" fill="#8c1c13">AI</text>
+  <line x1="104" y1="372" x2="300" y2="372" stroke="#7a746a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="104" y1="404" x2="380" y2="404" stroke="#7a746a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M386 196l11 24 24 11-24 11-11 24-11-24-24-11 24-11z" fill="#8c1c13"/>
+</svg>
