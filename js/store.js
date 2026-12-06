@@ -29,6 +29,7 @@ export const DEFAULT_SETTINGS = {
   hiddenPublishers: ['Wisevoter', 'Crypto Briefing', 'TradingView', 'Superpower Daily', 'Dealroom'],
   customSources: [],
   theme: 'system',
+  style: 'classic',
 };
 
 export const store = {

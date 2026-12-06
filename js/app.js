@@ -390,8 +390,14 @@ function settingsView() {
 
       <fieldset>
         <legend>Appearance</legend>
-        <div class="seg" role="group" aria-label="Theme">
-          ${['system', 'light', 'dark'].map((t) => `<button type="button" data-theme-set="${t}" aria-pressed="${s.theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}
+        <p class="hint">Style</p>
+        <div class="seg" role="group" aria-label="Style">
+          <button type="button" data-style-set="classic" aria-pressed="${s.style !== 'modern'}">Classic newspaper</button>
+          <button type="button" data-style-set="modern" aria-pressed="${s.style === 'modern'}">Modern muted</button>
+        </div>
+        <p class="hint">Light or dark</p>
+        <div class="seg" role="group" aria-label="Light or dark">
+          ${['system', 'light', 'dark'].map((t) => `<button type="button" data-theme-set="${t}" aria-pressed="${s.theme === t}">${t === 'system' ? 'Match phone' : t[0].toUpperCase() + t.slice(1)}</button>`).join('')}
         </div>
       </fieldset>
 
@@ -467,6 +473,7 @@ document.addEventListener('click', async (e) => {
   }
   if (d.sort) { state.sort = d.sort; render(); return; }
   if (d.saved) { state.savedFilter = d.saved; render(); return; }
+  if (d.styleSet) { store.setSettings({ style: d.styleSet }); applyTheme(); render(); return; }
   if (d.themeSet) { store.setSettings({ theme: d.themeSet }); applyTheme(); render(); return; }
   if (d.removeSource) {
     const s = store.getSettings();
@@ -623,9 +630,13 @@ function toast(msg, ms = 2800) {
 }
 
 function applyTheme() {
-  const { theme } = store.getSettings();
+  const { theme, style } = store.getSettings();
+  document.documentElement.dataset.style = style === 'modern' ? 'modern' : 'classic';
+
   if (theme === 'system') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.dataset.theme = theme;
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+  document.querySelectorAll('meta[name=theme-color]').forEach((m) => m.setAttribute('content', bg));
 }
 
 const svg = (p) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;

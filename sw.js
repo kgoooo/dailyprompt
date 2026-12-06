@@ -1,6 +1,6 @@
 // Offline support: app files are cached so the app (and your current edition, which lives in
 // browser storage) opens without a connection. Feeds and article pages are never cached here.
-const VERSION = 'daily-prompt-v1';
+const VERSION = 'daily-prompt-v2';
 const APP_FILES = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
